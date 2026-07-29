@@ -41,3 +41,13 @@ class PersonalAccountLocators:
     PROFILE_LINK = (By.XPATH, "//a[text()='Профиль']")
     # Кнопка выхода из аккаунта
     LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выход']")
+
+class ConstructorLocated:
+    #Текст "Соберите бургер"
+    CONSTRUCTOR_TITLE = (By.XPATH, "//h1[text()='Соберите бургер']")
+    #Вкладка "Булки"
+    BUNS_TAB = (By.XPATH, "//span[text()='Булки']/parent::div")
+    #Вкладка "Соусы"
+    SAUCES_TAB = (By.XPATH, "//span[text()='Соусы']/parent::div")
+    #Вкладка "Начинки"
+    BUNS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::div")
