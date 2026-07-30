@@ -36,13 +36,13 @@ class PersonalAccountLocators:
      # Кнопка «Конструктор» в шапке сайта
     CONSTRUCTOR_BUTTON = (By.XPATH, "//p[text()='Конструктор']")
     # Логотип Stellar Burgers
-    LOGO = (By.XPATH, "//div[contains(@class, 'header__logo')]")
+    LOGO = (By.XPATH, "//*[@id='root']/div/header/nav/div/a")
     # Ссылка «Профиль» в личном кабинете
     PROFILE_LINK = (By.XPATH, "//a[text()='Профиль']")
     # Кнопка выхода из аккаунта
     LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выход']")
 
-class ConstructorLocated:
+class ConstructorLocators:
     #Текст "Соберите бургер"
     CONSTRUCTOR_TITLE = (By.XPATH, "//h1[text()='Соберите бургер']")
     #Вкладка "Булки"
@@ -50,4 +50,4 @@ class ConstructorLocated:
     #Вкладка "Соусы"
     SAUCES_TAB = (By.XPATH, "//span[text()='Соусы']/parent::div")
     #Вкладка "Начинки"
-    BUNS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::div")
+    FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::div")

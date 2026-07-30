@@ -1,4 +1,4 @@
-from locators import RegistrationLocators, LoginLocators, PersonalAccountLocators, ConstructorLocated
+from locators import RegistrationLocators, LoginLocators, PersonalAccountLocators, ConstructorLocators
 from urls import BASE_URL
 
 from selenium.webdriver.support.ui import WebDriverWait
@@ -40,6 +40,7 @@ class TestPersonalAccount:
         #Проверка успешного входа
         assert "/account/profile" in driver.current_url
 
+
     def test_go_to_consrtuctor(self, driver, registered_user):
         #Авторизируем пользователя
         self.login(driver, registered_user)
@@ -51,11 +52,12 @@ class TestPersonalAccount:
         driver.find_element(*PersonalAccountLocators.CONSTRUCTOR_BUTTON).click()
 
         #проверяем переход в конструктор
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ConstructorLocated.CONSTRUCTOR_TITLE))
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ConstructorLocators.CONSTRUCTOR_TITLE))
                 
         #Assert (проверка)
         #Проверка перехода
-        assert driver.find_element(*ConstructorLocated.CONSTRUCTOR_TITLE).is_displayed()
+        assert driver.find_element(*ConstructorLocators.CONSTRUCTOR_TITLE).is_displayed()
+
 
     def test_go_to_consrtuctor_from_logo(self, driver, registered_user):
         #Авторизируем пользователя
@@ -68,14 +70,16 @@ class TestPersonalAccount:
         WebDriverWait(driver, 10).until(EC.url_contains("/account/profile"))
 
         #нажимаем на логотип в шапке сайта
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(PersonalAccountLocators.LOGO)).click()
+        logo = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(PersonalAccountLocators.LOGO))
+        logo.click()
 
         #проверяем возвращение в конструктор
-        constructor_title = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ConstructorLocated.CONSTRUCTOR_TITLE))
+        constructor_title = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ConstructorLocators.CONSTRUCTOR_TITLE))
                 
         #Assert (проверка)
         #Проверка перехода
         assert constructor_title.is_displayed()
+
 
     def test_logout(self, driver, registered_user):
         #Авторизируем пользователя

@@ -1,10 +1,12 @@
 import random
 import string
+from uuid import uuid4
 
 
 def generate_email():
+    unique_part = uuid4().hex[:8]
     number = random.randint(100, 999)
-    return f"marina_glinskaya_50_{number}@ya.ru"
+    return f"marina_glinskaya_50_{unique_part}_{number}@ya.ru"
 
 
 def generate_password():
